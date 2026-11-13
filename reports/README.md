@@ -1,5 +1,12 @@
 # Geometric consistency and reconstruction accuracy
 
+> This folder holds two reports. This page is the **two-link study**. The follow-on,
+> [What two cameras preserve about wrist motion](few-camera-wrist/README.md), has its own
+> report and
+> [table catalog](few-camera-wrist/tables/README.md). All figures are listed in the
+> [figure catalog](figures/README.md), and the two-link results in the
+> [results catalog](../results/README.md).
+
 ## Abstract
 
 This study examines whether segment-length constraints and image fitting improve 3D
@@ -79,8 +86,8 @@ and bend bounds. Methods share the same draws.
 compared with a synchronized fitted skeleton from motion capture. Four development participants
 supply generic lengths; three participants excluded from predictor training supply the
 evaluation observations. Both arms and two camera views contribute repeated chains.
-Every fifth cached row is sampled, approximately 6 Hz from a 30 Hz cache. Eligible movement
-rows require finite observations and valid depth. The retained counts are 1,668 development
+Every fifth cached row is sampled, approximately 6 Hz from a 30 Hz cache. Eligible
+movement rows require finite observations and valid depth. The retained counts are 1,668 development
 and 5,414 evaluation chains. No new predictor training or checkpoint selection is performed.
 
 All methods receive calibration and reference pelvis translation. Participant-specific
@@ -158,6 +165,15 @@ The rank reversal makes observation quality and anatomical correspondence centra
 interpreting refinement. A chain can be structurally consistent and agree closely with
 pixels while retaining substantial reference error. Remaining depth error alone cannot
 identify whether localization, landmark definition, calibration or geometry caused it.
+
+The follow-on study,
+[What two cameras preserve about wrist motion](few-camera-wrist/README.md), takes up that
+question with a second calibrated camera and marker-defined wrist references on 181 held-out
+recordings. A second view cut median wrist position error from 324–388 mm to 73.2 mm, yet
+short displacement error stayed near 30 mm because frame-to-frame detector error, not the
+shared offset, dominated it. Holding estimates and decisions fixed, changing only the
+definition of the wrist moved an acceptance rule across its failure target. Landmark
+definition is part of the error budget there as well as here.
 
 The reference is a fitted skeleton from motion capture rather than direct bone motion. The cohort is
 small and previously inspected; reference lengths, calibration and root
@@ -261,8 +277,10 @@ camera-view labels were later made generic, and the hashes in `artifacts.json` u
 Pradeep, Ajish. (2026, October 28).
 [A valid reconstruction can still be the wrong one](https://ajishpradeep.com/blog/a-valid-reconstruction-can-still-be-the-wrong-one/).
 Personal technical article accompanying this study. It is the author's interpretation,
-not an independent validation. [CITATION.cff](../CITATION.cff) provides machine-readable
-article and software metadata. For a reproduction, also record the software version,
+not an independent validation. The follow-on is cited as Pradeep, Ajish. (2026, November).
+[What two cameras preserve about wrist motion](few-camera-wrist/README.md), with the
+note [From position error to motion error](https://ajishpradeep.com/blog/from-position-error-to-motion-error/).
+[CITATION.cff](../CITATION.cff) provides machine-readable metadata for both studies. For a reproduction, also record the software version,
 exact commit and execution manifest.
 
 <details>
