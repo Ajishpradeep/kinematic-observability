@@ -15,7 +15,7 @@ Run commands from an installed checkout with `python -m observability <command>`
 |---|---|---|
 | [geometry.py](geometry.py) | Library | Two-link state encoding, forward kinematics, camera projection, refinement and per-chain metrics. Positions in metres, angles in radians. |
 | [experiment.py](experiment.py) | `run`, `oracle` | Generate seeded synthetic inputs or compare refinements on prepared chain data; `oracle` replaces detected pixels with reference projections as a privileged diagnostic. |
-| [data.py](data.py) | `prepare` | Adapt the historical authorized cohort cache to the baseline NPZ format. This is not a raw motion-capture importer or a converter for new model predictions. |
+| [data.py](data.py) | `prepare` | Adapt the historical authorized cohort cache to the baseline NPZ format. This is not a raw-data importer or a converter for new model predictions. |
 | [reporting.py](reporting.py) | `report` | Generate tables and figures from saved aggregates; it does not execute a model. |
 | [verification.py](verification.py) | `verify` | Check recorded artifacts and archived source hashes, aggregate consistency and numerical guarantees; record maintained source hashes for new runs. |
 | [assets.py](assets.py) | `audit` | Inspect configured local asset roots, optionally count files by extension, and save a metadata inventory without recording filenames. |
@@ -29,17 +29,16 @@ is produced by two subpackages, each with its own guide:
 
 | Package | Guide | Role |
 |---|---|---|
-| [pilot/](pilot/) | [pilot/README.md](pilot/README.md) | Decides what the recordings can support: inventory and pairing, timing and projection checks on two non-overlapping samples, reference, force and pseudo-label audits, and evidence gates. Library stages, run in a documented order. |
+| [pilot/](pilot/) | [pilot/README.md](pilot/README.md) | Decides what the input data can support: inventory and pairing, timing and projection checks on two non-overlapping samples, reference, force and pseudo-label audits, and evidence gates. Library stages, run in a documented order. |
 | [study/](study/) | [study/README.md](study/README.md) | Runs the held-out experiment: frozen design, observation, development-only fitting, held-out evaluation, release tables and report figures. One command per stage. |
 | [study/supplements/](study/supplements/) | [supplements/README.md](study/supplements/README.md) | The planned one-view proxy rule and the post hoc movement analysis. |
 
-Both read recordings in place and keep every path, identifier and per-frame output under
-ignored `local/`. Inputs are motion-capture CSV exports with a fitted skeleton and
-labelled markers, the session calibration file, and two synchronised RGB videos per take.
+Both read their inputs in place and keep every path, identifier and per-frame output under
+ignored `local/`. The input data are not distributed or described here.
 The study commands, in order:
 
 ```sh
-python -m observability.study.design                    # freeze takes, windows and split
+python -m observability.study.design                    # freeze items, windows and split
 python -m observability.study.observe --shards 8 --shard 0   # repeat for shards 0-7
 python -m observability.study.analyze                   # fit on development, apply to held-out groups
 python -m observability.study.supplements.proxy         # two-view supervision of a one-view rule
@@ -77,9 +76,9 @@ without hand refinement. No mask prompt or field-of-view estimator is supplied. 
 `--intrinsics` provides a calibrated 3×3 K matrix as JSON and applies to every input image;
 otherwise the upstream default camera assumption is used. These choices are recorded.
 
-For the current expansion, data preparation is scoped to motion-capture recordings and
-SAM/Fast SAM pseudo-labelled 2D/3D data with their traceable source images. The fitted
-skeleton and marker-derived constructions must be qualified separately.
+For the current expansion, data preparation covers reference data and
+SAM/Fast SAM pseudo-labelled 2D/3D data with their traceable source images. Each kind of
+reference must be qualified separately.
 SAM-generated targets can support consistency analyses but cannot independently validate
 the model that generated them. Synthetic chains remain useful for numerical verification.
 
@@ -104,11 +103,11 @@ For asset discovery, provide a local JSON array of `id`, `path` and `role` recor
 
 ```sh
 python -m observability audit --config /path/to/assets.json \
-  --scan recordings sam_cache --out local/asset-audit.json
+  --scan reference sam_cache --out local/asset-audit.json
 ```
 
 The ids after `--scan` must exist in that config. Unselected roots receive existence checks
-only. A root inventory does not establish per-recording synchronization, usable reference
+only. A root inventory does not establish synchronization, usable reference
 landmarks, dataset independence or publication rights.
 
 `audit` and `infer` require outputs under `local/` in the working directory. Model caches
@@ -137,7 +136,7 @@ not tracked identities.
 
 Native MHR coordinates plus the recorded translation are intended to give camera-space
 metres; verify projection and camera conventions before reference scoring. COCO17, MHR70,
-IL24 derivatives and motion-capture bone origins are not interchangeable. No automatic anatomical
+IL24 derivatives and fitted-skeleton origins are not interchangeable. No automatic anatomical
 remapping, temporal tracking, video synchronization, reference construction or uncertainty
 calibration is performed. Inference files are not directly compatible with the baseline
 chain NPZ format, and detector confidence is not an accuracy guarantee.

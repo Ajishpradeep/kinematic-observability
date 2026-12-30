@@ -10,16 +10,16 @@ The wrist study's results live with its report, in
 | Path | What it holds |
 |---|---|
 | `synthetic/aggregates.csv` | 1,536 seeded synthetic chains (512 per seed, three seeds): error, depth error, bend, image residual and length deviation for every refinement and condition. |
-| `recorded/aggregates.csv` | Recorded chains, 200 optimisation steps: the same measures per participant, view, length source, observation setting, bend cap and method. The report's real-data results use the three participants held out from the predictor's training (P01, P05, P07; 5,414 chains). |
+| `recorded/aggregates.csv` | Recorded chains, 200 optimisation steps: the same measures per person, view, length source, observation setting, bend cap and method. The report's real-data results use the people held out from the predictor's training (5,414 chains). |
 | `recorded_400/aggregates.csv` | The recorded chains again with 400 optimisation steps, to rule out an unconverged solver. |
 | `oracle_pixels/aggregates.csv` | The control that replaces detected keypoints with projections of the reference skeleton. |
 | `*/manifest.json` | Execution record per run: settings, step count and input and source hashes. The synthetic and recorded runs also record library versions, device, threads, seeds and conditions. |
 | `tables.md` | The report's tables, generated from the aggregates by `python -m observability report`. CI regenerates it and compares. |
 | `artifacts.json` | SHA-256 of every recorded artifact, including the two-link figures in `reports/figures/`. |
 
-In the CSVs, `subject` is a participant code (P01–P07) or a synthetic seed, distances
+In the CSVs, `subject` is an opaque code or a synthetic seed, distances
 are in millimetres, angles in degrees and image residuals in pixels. Real-data means in the
-report weight each participant equally.
+report weight each person equally.
 
 ## Reproduce
 

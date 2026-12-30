@@ -4,7 +4,7 @@ This package runs the held-out experiment reported in
 [What two cameras preserve about wrist motion](../../../reports/few-camera-wrist/README.md)
 and in the note [From position error to motion error](https://ajishpradeep.com/blog/from-position-error-to-motion-error/).
 It takes the files written by the [decision pilot](../pilot/README.md), schedules wrist
-measurements in every eligible recording, estimates the wrist from one and two calibrated
+measurements in every eligible item, estimates the wrist from one and two calibrated
 views, scores the estimates against several wrist definitions, fits accept/repeat/withhold
 rules on development groups only, and checks them on held-out groups.
 
@@ -32,20 +32,20 @@ last two stages write are meant for publication.
 | 7 | `python -m observability.study.publication --font-dir /path/to/fonts` | analysis, movement, release | `local/study/publication/figures/*.svg`, `tables/*.csv` | Draws the report's eight figures and writes its six supplementary tables. |
 
 Each command takes `--help`, and every path above is a default that can be changed with an
-option. Step 2 is the slow one: it decodes 5,940 images and runs the detector on each. The
+option. Step 2 is the slow one: it decodes every scheduled image and runs the detector on each. The
 other steps take seconds to minutes on a CPU.
 
 ## What the design freezes
 
 `design.py` writes, once:
 
-- **Split.** The three capture groups used for marker alignment in the pilot are ordered by a
+- **Split.** The three groups used for alignment in the pilot are ordered by a
   versioned SHA-256 of their identifiers and become the development groups. Every other
   group is held out for confirmation.
-- **Eligibility.** Recordings without direct frame pairing and the 14 pilot recordings are
-  excluded and counted. The design checks that the pilot used exactly 14 distinct takes; a
-  different dataset needs that check changed.
-- **Schedule.** Three windows per recording at 20%, 50% and 80% of its length, each with
+- **Eligibility.** Items without direct frame pairing and everything the pilot used are
+  excluded and counted. The design checks the size of the pilot sample; different data need
+  that check changed.
+- **Schedule.** Three windows per item at fixed fractions of its length, each with
   frames at −6, 0 and +6 around the centre, so every window gives two six-frame
   displacements.
 - **Policy settings.** Tolerances of 100 mm for position and 50 mm for displacement, a 20%
@@ -76,7 +76,7 @@ with different sources make the freeze checks fail on purpose.
 |---|---|
 | `design.py` | Freezes split, schedule and policy settings (step 1). |
 | `observe.py` | Frame decoding and detection for scheduled windows (step 2). |
-| `measure.py` | Builds the wrist references (styloid midpoint, fitted hand origin, radial and ulnar markers) and the estimates: fixed-depth one-view rays through a plane 1 m above the capture origin, and two-view midpoint triangulation with its ray gap. |
+| `measure.py` | Builds the wrist references (wrist midpoint, fitted hand origin, radial and ulnar points) and the estimates: fixed-depth one-view rays through a plane 1 m above the origin, and two-view midpoint triangulation with its ray gap. |
 | `metrics.py` | Direction cosine, vector gain, risk–coverage curves, `fit_policy` (the accept and repeat cutoffs) and `decisions` (accept, repeat or withhold). |
 | `analyze.py` | Builds position and displacement rows per condition, fits one policy per condition and score on development groups, and evaluates held-out groups, including the reference-transfer and sensitivity checks (step 3). |
 | `report.py` | Release tables and summaries from the analysis (step 5). |

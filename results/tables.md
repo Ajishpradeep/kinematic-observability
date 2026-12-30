@@ -1,6 +1,6 @@
 # Measured results
 
-Real-data means weight each of the three evaluation participants equally. Synthetic means weight each of three seeds equally. Units and denominators are not pooled across these experiments.
+Real-data means weight each held-out person equally. Synthetic means weight each of three seeds equally. Units and denominators are not pooled across these experiments.
 
 ## synthetic
 

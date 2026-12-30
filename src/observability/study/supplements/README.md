@@ -16,7 +16,7 @@ whether the second camera can teach that rule during development. For each singl
 each outcome, it treats the distance between the one-view estimate and the two-view estimate
 as a stand-in loss, fits a confidence cutoff on development groups with the same
 `fit_policy` settings as the main analysis, and then scores the accepted estimates against
-the marker reference in held-out groups. It checks that the main policy belongs to the same
+the wrist reference in held-out groups. It checks that the main policy belongs to the same
 design before it starts.
 
 Its rows appear in `reports/few-camera-wrist/tables/proxy-policy.csv` and in Section 4.5 of
