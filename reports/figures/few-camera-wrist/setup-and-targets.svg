@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="435.568369pt" height="158.9938pt" viewBox="0 0 435.568369 158.9938" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="230.568369pt" height="158.9938pt" viewBox="205 0 230.568369 158.9938" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -698,207 +698,7 @@ L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 113.786562 92.657507 
-C 119.149011 92.657507 124.29255 90.526983 128.084374 86.735159 
-C 131.876198 82.943335 134.006722 77.799796 134.006722 72.437347 
-C 134.006722 67.074899 131.876198 61.93136 128.084374 58.139536 
-C 124.29255 54.347712 119.149011 52.217188 113.786562 52.217188 
-C 108.424114 52.217188 103.280575 54.347712 99.488751 58.139536 
-C 95.696927 61.93136 93.566403 67.074899 93.566403 72.437347 
-C 93.566403 77.799796 95.696927 82.943335 99.488751 86.735159 
-C 103.280575 90.526983 108.424114 92.657507 113.786562 92.657507 
-z
-" clip-path="url(#pdb4aa61c7a)" style="fill: #f4f3ef; stroke: #8b8a84; stroke-width: 0.6; stroke-linejoin: miter"/>
-   </g>
-   <g id="line2d_1">
-    <path d="M 157.873702 54.175856 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #8b8a84; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="mb8c45bdf69" d="M -3.233578 1.339392 
-L 2.776737 2.130665 
-L 0.456842 -3.470057 
-z
-" style="stroke: #8b8a84; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#mb8c45bdf69" x="157.873702" y="54.175856" style="fill: #8b8a84; stroke: #8b8a84; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_2">
-    <path d="M 132.048053 28.350208 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #8b8a84; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="me4e66700ce" d="M -1.339392 3.233578 
-L 3.470057 -0.456842 
-L -2.130665 -2.776737 
-z
-" style="stroke: #8b8a84; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#me4e66700ce" x="132.048053" y="28.350208" style="fill: #8b8a84; stroke: #8b8a84; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_3">
-    <path d="M 95.525072 28.350208 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #8b8a84; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="m5ffcec5061" d="M 1.339392 3.233578 
-L 2.130665 -2.776737 
-L -3.470057 -0.456842 
-z
-" style="stroke: #8b8a84; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#m5ffcec5061" x="95.525072" y="28.350208" style="fill: #8b8a84; stroke: #8b8a84; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_4">
-    <path d="M 69.699423 54.175856 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #8b8a84; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="me5ea61f7fa" d="M 3.233578 1.339392 
-L -0.456842 -3.470057 
-L -2.776737 2.130665 
-z
-" style="stroke: #8b8a84; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#me5ea61f7fa" x="69.699423" y="54.175856" style="fill: #8b8a84; stroke: #8b8a84; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_5">
-    <path d="M 69.699423 90.698838 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #8b8a84; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="m28c19a6f50" d="M 3.233578 -1.339392 
-L -2.776737 -2.130665 
-L -0.456842 3.470057 
-z
-" style="stroke: #8b8a84; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#m28c19a6f50" x="69.699423" y="90.698838" style="fill: #8b8a84; stroke: #8b8a84; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_6">
-    <path d="M 95.525072 116.524487 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #8b8a84; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="m85d6cbe759" d="M 1.339392 -3.233578 
-L -3.470057 0.456842 
-L 2.130665 2.776737 
-z
-" style="stroke: #8b8a84; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#m85d6cbe759" x="95.525072" y="116.524487" style="fill: #8b8a84; stroke: #8b8a84; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_7">
-    <path d="M 132.048053 116.524487 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #8b8a84; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="mffbe41c40c" d="M -1.339392 -3.233578 
-L -2.130665 2.776737 
-L 3.470057 0.456842 
-z
-" style="stroke: #8b8a84; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#mffbe41c40c" x="132.048053" y="116.524487" style="fill: #8b8a84; stroke: #8b8a84; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_8">
-    <path d="M 157.873702 90.698838 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #8b8a84; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="m7641622647" d="M -3.233578 -1.339392 
-L 0.456842 3.470057 
-L 2.776737 -2.130665 
-z
-" style="stroke: #8b8a84; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#m7641622647" x="157.873702" y="90.698838" style="fill: #8b8a84; stroke: #8b8a84; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_9">
-    <path d="M 76.874322 116.427643 
-L 113.786562 72.437347 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #2a78d6; stroke-width: 0.9; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_10">
-    <defs>
-     <path id="m7904e026c0" d="M -3.75 3.75 
-L 3.75 3.75 
-L 3.75 -3.75 
-L -3.75 -3.75 
-z
-" style="stroke: #ffffff; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#m7904e026c0" x="76.874322" y="116.427643" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_11">
-    <path d="M 150.698803 116.427643 
-L 113.786562 72.437347 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #2a78d6; stroke-width: 0.9; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_12">
-    <g clip-path="url(#pdb4aa61c7a)">
-     <use xlink:href="#m7904e026c0" x="150.698803" y="116.427643" style="fill: #2a78d6; stroke: #ffffff; stroke-linejoin: miter"/>
-    </g>
-   </g>
-   <g id="line2d_13">
-    <path d="M 95.070497 94.742286 
-L 95.880873 95.397915 
-L 96.714197 96.024118 
-L 97.569401 96.620091 
-L 98.44539 97.185071 
-L 99.34104 97.718334 
-L 100.255204 98.219196 
-L 101.18671 98.687016 
-L 102.134364 99.121194 
-L 103.096952 99.521173 
-L 104.07324 99.886441 
-L 105.061977 100.21653 
-L 106.061895 100.511017 
-L 107.071713 100.769523 
-L 108.090138 100.991719 
-L 109.115863 101.177319 
-L 110.147573 101.326085 
-L 111.183948 101.437827 
-L 112.223659 101.512401 
-L 113.265372 101.549712 
-L 114.307753 101.549712 
-L 115.349466 101.512401 
-L 116.389177 101.437827 
-L 117.425552 101.326085 
-L 118.457262 101.177319 
-L 119.482987 100.991719 
-L 120.501412 100.769523 
-L 121.51123 100.511017 
-L 122.511148 100.21653 
-L 123.499885 99.886441 
-L 124.476173 99.521173 
-L 125.438761 99.121194 
-L 126.386415 98.687016 
-L 127.317921 98.219196 
-L 128.232085 97.718334 
-L 129.127735 97.185071 
-L 130.003724 96.620091 
-L 130.858928 96.024118 
-L 131.692252 95.397915 
-L 132.502628 94.742286 
-" clip-path="url(#pdb4aa61c7a)" style="fill: none; stroke: #2a78d6; stroke-width: 0.9; stroke-linecap: square"/>
-   </g>
-   <g id="text_1">
-    <!-- a  Capture layout (schematic) -->
-    <g style="fill: #1f1f1d" transform="translate(43.016005 9.642) scale(0.092 -0.092)">
-     <defs>
+  <defs>
       <path id="SourceSans3ExtraLight-Bold-61" d="M 1216 -77 
 Q 928 -77 713 51 
 Q 499 179 384 396 
@@ -1309,42 +1109,6 @@ Q 1741 934 1520 224
 Q 1299 -486 896 -1146 
 z
 " transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-61"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="52.699997"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="72.699982"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-43" x="92.699966"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="150.899963"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-70" x="203.59996"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="260.899948"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-75" x="299.199936"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-72" x="355.999924"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="395.799911"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="447.599899"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-6c" x="467.599884"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="496.199875"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-79" x="548.899872"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-6f" x="600.999863"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-75" x="656.499847"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="713.299835"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="751.599823"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-28" x="771.599808"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-73" x="805.999802"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-63" x="850.299789"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-68" x="897.099777"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="954.199768"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-6d" x="1005.999756"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="1091.699738"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="1144.399734"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-69" x="1182.699722"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-63" x="1210.299713"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-29" x="1257.099701"/>
-    </g>
-   </g>
-   <g id="text_2">
-    <!-- capture -->
-    <g style="fill: #52514e" transform="translate(101.150562 62.750284) scale(0.078 -0.078)">
-     <defs>
       <path id="SourceSans3ExtraLight-Regular-63" d="M 1760 -77 
 Q 1344 -77 1011 115 
 Q 678 307 486 672 
@@ -1531,18 +1295,6 @@ Q 1082 2522 954 2259
 Q 864 2086 832 1830 
 z
 " transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-63"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-61" x="45.599991"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-70" x="95.999985"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-74" x="151.499969"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-75" x="185.299957"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="239.699951"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-65" x="274.399948"/>
-    </g>
-    <!-- volume -->
-    <g style="fill: #52514e" transform="translate(101.567375 69.903128) scale(0.078 -0.078)">
-     <defs>
       <path id="SourceSans3ExtraLight-Regular-76" d="M 1197 0 
 L 77 3110 
 L 621 3110 
@@ -1633,57 +1385,7 @@ L 1050 0
 L 525 0 
 z
 " transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-76"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-6f" x="46.699997"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-6c" x="100.899994"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-75" x="126.399979"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-6d" x="180.799973"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-65" x="263.699966"/>
-    </g>
-   </g>
-   <g id="legend_1">
-    <g id="line2d_14">
-     <path d="M 5.92 148.710925 
-L 13.52 148.710925 
-L 21.12 148.710925 
-" style="fill: none"/>
-     <defs>
-      <path id="m398555091a" d="M -3.25 3.25 
-L 3.25 3.25 
-L 3.25 -3.25 
-L -3.25 -3.25 
-z
-" style="stroke: #2a78d6; stroke-linejoin: miter"/>
-     </defs>
-     <g>
-      <use xlink:href="#m398555091a" x="13.52" y="148.710925" style="fill: #2a78d6; stroke: #2a78d6; stroke-linejoin: miter"/>
-     </g>
-    </g>
-    <g id="text_5">
-     <text x="21.88" y="151.370925" style="font-family: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif; font-size: 7.6px; fill: #0b0b0b">Calibrated RGB cameras</text>
-    </g>
-    <g id="line2d_15">
-     <path d="M 121.048125 148.710925 
-L 128.648125 148.710925 
-L 136.248125 148.710925 
-" style="fill: none"/>
-     <defs>
-      <path id="m355b2d7987" d="M 0 -3.25 
-L -3.25 3.25 
-L 3.25 3.25 
-z
-" style="stroke: #8b8a84; stroke-linejoin: miter"/>
-     </defs>
-     <g>
-      <use xlink:href="#m355b2d7987" x="128.648125" y="148.710925" style="fill: #8b8a84; stroke: #8b8a84; stroke-linejoin: miter"/>
-     </g>
-    </g>
-    <g id="text_6">
-     <text x="137.008125" y="151.370925" style="font-family: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif; font-size: 7.6px; fill: #0b0b0b">Marker-tracking cameras</text>
-    </g>
-   </g>
-  </g>
+  </defs>
   <g id="axes_2">
    <g id="patch_3">
     <path d="M 286.067815 95.763315 
@@ -1742,7 +1444,7 @@ z
 " clip-path="url(#pa8b7200bc6)" style="fill: none; stroke: #8b8a84; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="text_7">
-    <!-- b  What “the wrist” can mean (median distances) -->
+    <!-- What “the wrist” can mean (median distances) -->
     <g style="fill: #1f1f1d" transform="translate(210.303593 10.061778) scale(0.092 -0.092)">
      <defs>
       <path id="SourceSans3ExtraLight-Bold-62" d="M 2080 -77 
@@ -1950,53 +1652,50 @@ Q 1523 691 1792 691
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-62"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="57.299988"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="77.299973"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-57" x="97.299957"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-68" x="178.599945"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="235.699936"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="288.399933"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="326.699921"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-201c" x="346.699905"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="400.399902"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-68" x="438.69989"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="495.799881"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="547.599869"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-77" x="567.599854"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-72" x="645.199844"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-69" x="684.999832"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-73" x="712.599823"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="756.899811"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-201d" x="795.199799"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="848.899796"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-63" x="868.89978"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="915.699768"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-6e" x="968.399765"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="1025.599762"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-6d" x="1045.599747"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="1131.299728"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="1183.099716"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-6e" x="1235.799713"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="1292.99971"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-28" x="1312.999695"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-6d" x="1347.399689"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="1433.09967"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-64" x="1484.899658"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-69" x="1542.199646"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="1569.799637"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-6e" x="1622.499634"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="1679.699631"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-64" x="1699.699615"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-69" x="1756.999603"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-73" x="1784.599594"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="1828.899582"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="1867.19957"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-6e" x="1919.899567"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-63" x="1977.099564"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="2023.899551"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-73" x="2075.699539"/>
-     <use xlink:href="#SourceSans3ExtraLight-Bold-29" x="2119.999527"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-57" x="0.000000"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-68" x="81.299988"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="138.399979"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="191.099976"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="229.399964"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-201c" x="249.399948"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="303.099945"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-68" x="341.399933"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="398.499924"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="450.299912"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-77" x="470.299897"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-72" x="547.899887"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-69" x="587.699875"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-73" x="615.299866"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="659.599854"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-201d" x="697.899842"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="751.599839"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-63" x="771.599823"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="818.399811"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-6e" x="871.099808"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="928.299805"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-6d" x="948.299790"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="1033.999771"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="1085.799759"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-6e" x="1138.499756"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="1195.699753"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-28" x="1215.699738"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-6d" x="1250.099732"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="1335.799713"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-64" x="1387.599701"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-69" x="1444.899689"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="1472.499680"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-6e" x="1525.199677"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-20" x="1582.399674"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-64" x="1602.399658"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-69" x="1659.699646"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-73" x="1687.299637"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-74" x="1731.599625"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-61" x="1769.899613"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-6e" x="1822.599610"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-63" x="1879.799607"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-65" x="1926.599594"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-73" x="1978.399582"/>
+     <use xlink:href="#SourceSans3ExtraLight-Bold-29" x="2022.699570"/>
     </g>
    </g>
    <g id="text_8">
@@ -2229,7 +1928,7 @@ z
     </g>
    </g>
    <g id="text_14">
-    <!-- Radial or ulnar marker -->
+    <!-- Radial or ulnar -->
     <g style="fill: #1f1f1d" transform="translate(357.979619 61.46511) scale(0.08 -0.08)">
      <use xlink:href="#SourceSans3ExtraLight-Regular-52"/>
      <use xlink:href="#SourceSans3ExtraLight-Regular-61" x="56.899994"/>
@@ -2246,13 +1945,6 @@ z
      <use xlink:href="#SourceSans3ExtraLight-Regular-6e" x="472.099884"/>
      <use xlink:href="#SourceSans3ExtraLight-Regular-61" x="526.799881"/>
      <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="577.199875"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-20" x="611.899872"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-6d" x="631.899857"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-61" x="714.79985"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="765.199844"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-6b" x="799.899841"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-65" x="849.399826"/>
-     <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="898.999817"/>
     </g>
    </g>
    <g id="text_15">

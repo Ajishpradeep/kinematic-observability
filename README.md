@@ -28,33 +28,33 @@ Each study is preserved as a release, so it can be cited or shared as it was pub
 A shoulder–elbow–wrist chain seen by one camera can keep its segment lengths exactly, fit
 its image closely and still place the wrist in the wrong 3D position: a single pixel fixes a
 ray, and a fixed length can leave two depths on that ray. On matched synthetic geometry,
-fixed-length refinement helped. On recorded data it reduced the image residual from
+fixed-length refinement helped. On real data it reduced the image residual from
 **17.91 to 1.36 px** while mean wrist error rose from **78.3 to 80.3 mm**.
 
 | Wrist error, mm | Initial prediction | Cartesian refinement | Fixed-length refinement |
 |---|---:|---:|---:|
 | Synthetic: 1,536 chains, mean across three seeds | 101.5 | 53.1 | 43.5 |
-| Real: 5,414 chains, mean across three participants | 78.3 | 76.2 | 80.3 |
+| Real: 5,414 chains, equal-weight mean across held-out people | 78.3 | 76.2 | 80.3 |
 
 Replacing detected keypoints with projections of the reference skeleton lowered wrist error
 from 80.4 to 39.3 mm, which moved attention from the constraint to the observation. The real
-reference is a fitted skeleton from motion capture, and calibration, reference pelvis
+reference is a body model fitted to an independent 3D measurement, and calibration, reference pelvis
 translation and reference-derived lengths are privileged inputs. This is an exploratory
 refinement audit, with no clinical validation or end-to-end comparison of pose estimators.
 
 ## Study 2: from position error to motion error
 
-The follow-on uses two calibrated RGB cameras and a marker-based reference on 330
-recordings. A pilot on separate recordings chose the wrist as the endpoint, because only the
-paired styloid markers gave a direct, continuously visible reference. The design, split and
-decision rules were frozen before any outcome was scored: three capture groups for
-development and four, 181 recordings, held out for confirmation.
+The follow-on compares one calibrated view with two, against an independent 3D reference. A
+pilot on separate data chose the wrist as the endpoint, because it was the one joint with a
+direct, continuously available reference. The design, split and decision rules were frozen
+before any outcome was scored: three groups for development and four held out for
+confirmation.
 
-| Held-out groups, against the styloid midpoint | Position median, mm | Displacement median (25–50 ms), mm |
+| Held-out groups, against the wrist midpoint | Position median, mm | Displacement median (25–50 ms), mm |
 |---|---:|---:|
-| One camera, fixed-depth control A | 324.1 | 29.0 |
-| One camera, fixed-depth control B | 388.2 | 33.5 |
-| Two calibrated cameras | 73.2 | 29.6 |
+| One view, fixed-depth control A | 324.1 | 29.0 |
+| One view, fixed-depth control B | 388.2 | 33.5 |
+| Two calibrated views | 73.2 | 29.6 |
 | Report no movement at all | – | 13.9 |
 
 - **Position improved, the displacement median did not.** A position error shared by both
@@ -67,8 +67,8 @@ development and four, 181 recordings, held out for confirmation.
 - **Ranking is easier than deciding.** Ray gap and detector confidence ranked errors, but no
   fixed acceptance rule met its 20% failure target in every held-out group, and about a third
   of accepted displacements failed when the wrist moved at least 50 mm.
-- **The target matters.** Holding estimates and decisions fixed, switching from the marker
-  midpoint to the fitted hand origin or a single marker moved the same accepted set from
+- **The target matters.** Holding estimates and decisions fixed, switching from the wrist
+  midpoint to the fitted hand origin or one side of the wrist moved the same accepted set from
   19.8% to between 21.1% and 27.5% failure.
 
 The one-view conditions are geometric controls, not a trained monocular estimator, and the
@@ -97,8 +97,7 @@ python -m observability report --results results --out local/report
 The recorded-data runs need the original private inputs; their format is in the
 [report's reproducibility section](reports/README.md#reproducibility).
 
-**Study 2.** With comparable recordings (motion-capture exports with a fitted skeleton and
-labelled markers, the session calibration, and two synchronised RGB videos per take), install
+**Study 2.** The input data are not distributed. With comparable inputs of your own, install
 the inference extra and run the pilot, then the study:
 
 ```sh
@@ -139,8 +138,9 @@ evidence is immutable.
 
 ## Data
 
-Only aggregate results are released, with capture groups labelled generically. The
-recordings are not released, and their source is not described here. The wrist study uses only the stock
+Only aggregate results are released, with groups labelled generically.
+Details of the data, including its source, how it was captured and who took part, are left out of these reports on purpose.
+The wrist study uses only the stock
 public YOLO26n-pose checkpoint.
 
 MIT licensed. [CITATION.cff](CITATION.cff) gives the citation for the wrist study, the two

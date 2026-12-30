@@ -42,6 +42,10 @@ def group_summary(values):
     }
 
 
+# Published names of the two frame-rate subsets.
+RATES = {"fps_120": "rate_low", "fps_240": "rate_high"}
+
+
 def reference_rows(splits):
     for split, evidence in splits.items():
         for key, main in evidence["main"].items():
@@ -64,7 +68,6 @@ def reference_rows(splits):
                     "reference_available": item["reference_available"],
                     "estimate_available": item["estimate_available"],
                     "scored": loss["n"],
-                    "scored_takes": item["scored_takes"],
                     "median_loss_mm": loss.get("median"),
                     "p90_loss_mm": loss.get("p90"),
                     "failures": item["failures"],
@@ -178,7 +181,7 @@ def sensitivity_rows(splits):
                     "split": split,
                     "method": method,
                     "outcome": outcome,
-                    "sensitivity": variant,
+                    "sensitivity": RATES.get(variant, variant),
                     "scheduled": main["scheduled"],
                     "reference_available": main["reference_available"],
                     "estimate_available": main["estimate_available"],
@@ -208,7 +211,7 @@ def denominator_rows(splits):
     for split, evidence in splits.items():
         totals = evidence["denominators"]
         for key, value in totals.items():
-            if isinstance(value, int):
+            if isinstance(value, int) and key != "takes":
                 yield {"split": split, "unit": key, "view_or_side": "", "count": value}
         for view, counts in enumerate(totals["by_view"], start=1):
             for key, value in counts.items():
@@ -217,14 +220,6 @@ def denominator_rows(splits):
                     "unit": key,
                     "view_or_side": view,
                     "count": value,
-                }
-        for target, counts in totals["reference_schema_takes_by_left_right"].items():
-            for side, count in zip(("left", "right"), counts):
-                yield {
-                    "split": split,
-                    "unit": target + "_schema_takes",
-                    "view_or_side": side,
-                    "count": count,
                 }
 
 

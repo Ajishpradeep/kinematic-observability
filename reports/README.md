@@ -13,7 +13,7 @@ This study examines whether segment-length constraints and image fitting improve
 reconstruction of a two-link limb. An exact perspective example admits two geometrically
 valid solutions with identical projection. In 1,536 seeded synthetic chains, fixed-length
 refinement reduces mean wrist error from 101.5 to 43.5 mm. In a retrospective audit of
-5,414 chain observations from three evaluation participants, the same refinement reduces
+5,414 real chain observations from held-out people, the same refinement reduces
 image residual from 17.91 to 1.36 px while wrist error increases from 78.3 to 80.3 mm.
 The result separates constraint satisfaction, agreement with observations and reference
 accuracy. It does not establish a new end-to-end pose estimator or clinical validity.
@@ -83,22 +83,20 @@ confidence weighting, proximal observation dropout, a confidently wrong distal o
 and bend bounds. Methods share the same draws.
 
 **Retrospective real-data audit.** Cached monocular upper-limb predictions are
-compared with a synchronized fitted skeleton from motion capture. Four development participants
-supply generic lengths; three participants excluded from predictor training supply the
-evaluation observations. Both arms and two camera views contribute repeated chains.
-Every fifth cached row is sampled, approximately 6 Hz from a 30 Hz cache. Eligible
-movement rows require finite observations and valid depth. The retained counts are 1,668 development
-and 5,414 evaluation chains. No new predictor training or checkpoint selection is performed.
+compared with a body model fitted to an independent 3D reference. A development group
+supplies generic lengths; a small number of people excluded from predictor training supply the
+evaluation observations. Each contributes repeated chains. Details of the data, including its source, how it was captured and who took part, are left out of these reports on purpose. Eligible
+rows require finite observations and valid depth. The evaluation retains 5,414 chains. No new predictor training or checkpoint selection is performed.
 
-All methods receive calibration and reference pelvis translation. Participant-specific
+All methods receive calibration and reference pelvis translation. Person-specific
 reference lengths and reference-projected pixels are privileged diagnostics. Observation
 dropout removes terms from refinement while keeping the upstream prediction unchanged;
 it does not occlude images or rerun the detector.
 
 Metrics distinguish wrist/joint 3D error, wrist camera-depth error, geometric bend error,
 visible-keypoint image residual, reference-length error and imposed-length violation.
-Participant or seed means are weighted equally. Frames, arms and views are repeated
-observations, not independent participants; no frame-bootstrap precision is claimed.
+Person or seed means are weighted equally. Repeated chains from one person are not
+independent observations; no frame-bootstrap precision is claimed.
 
 ## Results
 
@@ -120,7 +118,7 @@ behavior under the generator; they do not validate human anatomy.
 ### The real-data ranking differs
 
 The primary condition uses reference-derived lengths, confidence-weighted detected pixels
-and a 150° cap where applicable. Values below average the three evaluation participant means.
+and a 150° cap where applicable. Values below are equal-weight means across the held-out people.
 
 | Method | Wrist 3D (mm) | Depth (mm) | Image residual (px) | Length deviation (mm) |
 |---|---:|---:|---:|---:|
@@ -135,13 +133,8 @@ Exact lengths and much lower image residual do not improve mean wrist accuracy h
 Cartesian refinement gives a lower mean wrist error with greater length distortion.
 The mostly inactive 150° cap contributes little.
 
-| Evaluation participant | Chains | Initial wrist (mm) | FK with pixels (mm) |
-|---|---:|---:|---:|
-| P01 | 2,586 | 78.3 | 71.7 |
-| P05 | 1,480 | 77.8 | 92.5 |
-| P07 | 1,348 | 78.9 | 76.8 |
-
-The participant effects are heterogeneous: a macro mean does not describe a uniform benefit.
+The effect differs between people. For one, fixed-length refinement lowered wrist error by
+6.6 mm; for another it raised it by 14.7 mm. A macro mean does not describe a uniform benefit.
 
 ![Real-data image fit versus wrist accuracy](figures/recorded.png)
 
@@ -154,7 +147,7 @@ The pixels and lengths also share the reference construction: this is an oracle 
 not independent validation.
 
 In the checked full-observation setting, increasing the budget from 200 to 400 steps changes
-participant-level wrist error by less than 0.5 mm. This addresses the tested budget without
+person-level wrist error by less than 0.5 mm. This addresses the tested budget without
 proving global convergence. Both controls were designed after inspecting the pilot and are
 exploratory. [Complete generated tables](../results/tables.md) retain all released main-run
 conditions, including results omitted from the summary tables above.
@@ -168,14 +161,14 @@ identify whether localization, landmark definition, calibration or geometry caus
 
 The follow-on study,
 [What two cameras preserve about wrist motion](few-camera-wrist/README.md), takes up that
-question with a second calibrated camera and marker-defined wrist references on 181 held-out
-recordings. A second view cut median wrist position error from 324–388 mm to 73.2 mm, yet
+question with a second calibrated view and several definitions of the wrist, on held-out
+data. A second view cut median wrist position error from 324–388 mm to 73.2 mm, yet
 short displacement error stayed near 30 mm because frame-to-frame detector error, not the
 shared offset, dominated it. Holding estimates and decisions fixed, changing only the
 definition of the wrist moved an acceptance rule across its failure target. Landmark
 definition is part of the error budget there as well as here.
 
-The reference is a fitted skeleton from motion capture rather than direct bone motion. The cohort is
+The reference is a fitted body model rather than direct bone motion. The cohort is
 small and previously inspected; reference lengths, calibration and root
 translation simplify the inference problem. These findings do not establish population,
 fairness, gait, home-monitoring, clinical or on-device validity. No external estimator is
@@ -224,7 +217,7 @@ labels use the following fields:
 | `K` | `(N, 3, 3)` | Intrinsic matrices |
 | `dist` | `(N, 5)` | OpenCV `k1, k2, p1, p2, k3`; zero for undistorted images |
 | `oracle_lengths`, `generic_lengths` | `(N, 2)` | Reference and development-mean lengths in metres |
-| `subject`, `cohort`, `view` | `(N,)` | Opaque participant/seed, split and view labels |
+| `subject`, `cohort`, `view` | `(N,)` | Opaque person/seed, split and view labels |
 
 Cohort values are `within` (development), `new` (evaluation) or `synthetic`. The `all` view
 is reserved for aggregate output. The adapter additionally retains opaque `capture`, integer
@@ -232,7 +225,7 @@ is reserved for aggregate output. The adapter additionally retains opaque `captu
 Projection clamps depth to 0.05 m for numerical stability; this is not a physical near-camera model.
 
 The `prepare` adapter expects the historical `report/frames.npz` and per-capture caches,
-rather than arbitrary motion-capture exports. That historical report cache contains an object
+rather than arbitrary exports. That historical report cache contains an object
 column and requires pickle loading; use only trusted inputs. The adapter verifies frame,
 projection and pelvis/camera conventions, filters eligible rows, and records hashes and
 counts. Its local manifest contains source paths but no identity map. Output must be under
@@ -258,10 +251,10 @@ Each results directory contains `aggregates.csv` and an original execution manif
 | `results/recorded_400/` | Budget control, 400 steps |
 | `results/oracle_pixels/` | Reference-projected pixel control, 400 steps |
 
-Each CSV row identifies participant/seed, view, length condition, observations, cap and
+Each CSV row identifies person/seed, view, length condition, observations, cap and
 method. `n` counts chains. Position, depth and length errors are millimetres, bend error is
 degrees, image residual is pixels and compliance fractions lie in `[0, 1]`. Reporting selects
-the `all` view and the real `new` cohort, then averages participant/seed means equally.
+the `all` view and the real `new` cohort, then averages person/seed means equally.
 
 The original manifests name the hashes of the six Python files and protocol that produced
 the runs; that source archive is no longer distributed. `results/artifacts.json` protects the

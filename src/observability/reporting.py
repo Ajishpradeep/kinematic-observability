@@ -133,11 +133,7 @@ def main(argv=None):
         )
         fig.suptitle(
             f"{kind}: small image residual does not establish small 3D error\nOracle lengths; "
-            + (
-                "three participant means"
-                if kind == "recorded"
-                else "three seeded experiments"
-            ),
+            + ("held-out means" if kind == "recorded" else "three seeded experiments"),
             fontsize=12,
         )
         fig.savefig(args.out / "figures" / f"{kind}.png", dpi=180)

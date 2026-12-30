@@ -17,7 +17,7 @@ preferred-citation:
     - family-names: Pradeep
       given-names: Ajish
   date-published: 2026-11-13
-  url: "https://github.com/Ajishpradeep/kinematic-observability/blob/v2.0.0/reports/few-camera-wrist/README.md"
+  url: "https://github.com/Ajishpradeep/kinematic-observability/blob/main/reports/few-camera-wrist/README.md"
 references:
   - type: article
     title: "A valid reconstruction can still be the wrong one"

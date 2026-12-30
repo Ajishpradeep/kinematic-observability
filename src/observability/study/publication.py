@@ -319,7 +319,6 @@ class Figures:
         self.save(figure, "two-link")
 
     def setup(self):
-        from matplotlib.lines import Line2D
         from matplotlib.patches import Circle
 
         held_out = self.analysis["confirmation"]["main"]
@@ -330,77 +329,7 @@ class Figures:
         marker = transfer["radial"]["reference_separation_mm"]["median"]
         two_view = _loss(held_out, "two_view", "absolute")["median"]
         one_view = sorted(_loss(held_out, m, "absolute")["median"] for m in METHODS[:2])
-        figure, axes = self.plt.subplots(
-            1,
-            2,
-            figsize=(WIDTH, 2.75),
-            gridspec_kw=dict(width_ratios=[1, 1.15], wspace=0.08),
-        )
-        axis = axes[0]
-        axis.set(xlim=(-1.75, 1.75), ylim=(-2.05, 1.72), aspect="equal")
-        axis.axis("off")
-        axis.text(
-            -1.75,
-            1.72,
-            "a  Capture layout (schematic)",
-            fontsize=9.2,
-            weight=600,
-            va="top",
-        )
-        axis.add_patch(Circle((0, 0), 0.5, fc="#f4f3ef", ec=MUTE, lw=0.6))
-        axis.text(
-            0,
-            0.2,
-            "capture\nvolume",
-            ha="center",
-            va="center",
-            fontsize=7.8,
-            color=SEC,
-            linespacing=1.0,
-        )
-        for angle in np.deg2rad(np.arange(8) * 45 + 22.5):
-            axis.plot(
-                1.18 * np.cos(angle),
-                1.18 * np.sin(angle),
-                marker=(3, 0, np.rad2deg(angle) + 90),
-                ms=7,
-                color=MUTE,
-            )
-        for angle in np.deg2rad([-130, -50]):
-            x, y = 1.42 * np.cos(angle), 1.42 * np.sin(angle)
-            axis.plot([x, 0], [y, 0], color=TWO, lw=0.9)
-            axis.plot(x, y, "s", ms=7.5, color=TWO, mec=SURF, mew=1)
-        arc = np.deg2rad(np.linspace(-130, -50, 40))
-        axis.plot(0.72 * np.cos(arc), 0.72 * np.sin(arc), color=TWO, lw=0.9)
-        axis.legend(
-            handles=[
-                Line2D(
-                    [],
-                    [],
-                    marker="s",
-                    ms=6.5,
-                    lw=0,
-                    color=TWO,
-                    label="Calibrated RGB cameras",
-                ),
-                Line2D(
-                    [],
-                    [],
-                    marker="^",
-                    ms=6.5,
-                    lw=0,
-                    color=MUTE,
-                    label="Marker-tracking cameras",
-                ),
-            ],
-            loc="lower center",
-            bbox_to_anchor=(0.5, -0.03),
-            ncol=2,
-            handletextpad=0.1,
-            columnspacing=0.8,
-            fontsize=7.6,
-        )
-        axis = axes[1]
+        figure, axis = self.plt.subplots(figsize=(WIDTH * 0.55, 2.75))
         limit = 118
         axis.set(
             xlim=(-limit, limit * 1.5),
@@ -411,7 +340,7 @@ class Figures:
         axis.text(
             -limit,
             limit * 1.02,
-            "b  What “the wrist” can mean (median distances)",
+            "What “the wrist” can mean (median distances)",
             fontsize=9.2,
             weight=600,
             va="top",
@@ -451,7 +380,7 @@ class Figures:
         )
         rows = (
             ("Fitted hand origin", f"{fitted:.1f} mm", INK),
-            ("Radial or ulnar marker", f"{marker:.1f} mm", INK),
+            ("Radial or ulnar", f"{marker:.1f} mm", INK),
             ("Two-view estimate", f"{two_view:.1f} mm", TWO),
             ("Position tolerance", "100 mm", SEC),
             ("Fixed-depth estimate", f"{one_view[0]:.0f}–{one_view[1]:.0f} mm", SEC),
@@ -936,10 +865,10 @@ class Figures:
             handles=[
                 Line2D([], [], marker=marker, ms=5.5, lw=0, color=SEC, label=label)
                 for label, marker in (
-                    ("Marker midpoint", "o"),
+                    ("Midpoint", "o"),
                     ("Fitted origin", "D"),
-                    ("Radial marker", "^"),
-                    ("Ulnar marker", "s"),
+                    ("Radial", "^"),
+                    ("Ulnar", "s"),
                 )
             ],
             loc="upper center",

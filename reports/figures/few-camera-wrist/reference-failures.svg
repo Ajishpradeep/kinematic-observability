@@ -1764,7 +1764,7 @@ z
      </g>
     </g>
     <g id="text_20">
-     <!-- Marker midpoint -->
+     <!-- Midpoint -->
      <g style="fill: #1f1f1d" transform="translate(166.100578 11.553844) scale(0.078 -0.078)">
       <defs>
        <path id="SourceSans3ExtraLight-Regular-4d" d="M 576 0 
@@ -1816,20 +1816,13 @@ z
 " transform="scale(0.015625)"/>
       </defs>
       <use xlink:href="#SourceSans3ExtraLight-Regular-4d"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-61" x="72.699982"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="123.099976"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-6b" x="157.799973"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-65" x="207.299957"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="256.899948"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-20" x="291.599945"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-6d" x="311.59993"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-69" x="394.499924"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-64" x="419.099915"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-70" x="474.599899"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-6f" x="530.099884"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-69" x="584.299881"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-6e" x="608.899872"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-74" x="663.599869"/>
+      <use xlink:href="#SourceSans3ExtraLight-Regular-69" x="83.500000"/>
+      <use xlink:href="#SourceSans3ExtraLight-Regular-64" x="108.099991"/>
+      <use xlink:href="#SourceSans3ExtraLight-Regular-70" x="163.599975"/>
+      <use xlink:href="#SourceSans3ExtraLight-Regular-6f" x="219.099960"/>
+      <use xlink:href="#SourceSans3ExtraLight-Regular-69" x="273.299957"/>
+      <use xlink:href="#SourceSans3ExtraLight-Regular-6e" x="297.899948"/>
+      <use xlink:href="#SourceSans3ExtraLight-Regular-74" x="352.599945"/>
      </g>
     </g>
     <g id="line2d_45">
@@ -1899,7 +1892,7 @@ z
      </g>
     </g>
     <g id="text_22">
-     <!-- Radial marker -->
+     <!-- Radial -->
      <g style="fill: #1f1f1d" transform="translate(311.792391 11.553844) scale(0.078 -0.078)">
       <defs>
        <path id="SourceSans3ExtraLight-Regular-52" d="M 576 0 
@@ -1935,13 +1928,6 @@ z
       <use xlink:href="#SourceSans3ExtraLight-Regular-69" x="162.799973"/>
       <use xlink:href="#SourceSans3ExtraLight-Regular-61" x="187.399963"/>
       <use xlink:href="#SourceSans3ExtraLight-Regular-6c" x="237.799957"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-20" x="263.299942"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-6d" x="283.299927"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-61" x="366.199921"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="416.599915"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-6b" x="451.299911"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-65" x="500.799896"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="550.399887"/>
      </g>
     </g>
     <g id="line2d_47">
@@ -1962,7 +1948,7 @@ z
      </g>
     </g>
     <g id="text_23">
-     <!-- Ulnar marker -->
+     <!-- Ulnar -->
      <g style="fill: #1f1f1d" transform="translate(383.180672 11.553844) scale(0.078 -0.078)">
       <defs>
        <path id="SourceSans3ExtraLight-Regular-55" d="M 2067 -77 
@@ -1994,13 +1980,6 @@ z
       <use xlink:href="#SourceSans3ExtraLight-Regular-6e" x="89.999969"/>
       <use xlink:href="#SourceSans3ExtraLight-Regular-61" x="144.699966"/>
       <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="195.09996"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-20" x="229.799957"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-6d" x="249.799942"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-61" x="332.699936"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="383.09993"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-6b" x="417.799927"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-65" x="467.299911"/>
-      <use xlink:href="#SourceSans3ExtraLight-Regular-72" x="516.899902"/>
      </g>
     </g>
    </g>

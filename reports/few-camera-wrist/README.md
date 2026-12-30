@@ -6,7 +6,7 @@ Ajish Pradeep · Independent research report · November 2026
 
 ## Abstract
 
-Across 181 held-out recordings, a second calibrated camera reduced median wrist position error from 324–388 mm, for fixed-depth single-camera controls, to 73.2 mm. Median error in wrist displacement over 25–50 ms hardly changed, at 29.0–33.5 mm. That number turned out to be harder to read than it looked. The median true displacement was 13.9 mm, so a rule that always reported no movement would have scored better than any camera. Split by how far the wrist actually moved, the result becomes clearer. Below 10 mm the cameras reported 15–20 mm of movement that did not happen. At 50 mm and above, two views cut median error from about 71 mm to 52.5 mm. Detector confidence and the gap between camera rays ranked errors usefully, yet no fixed acceptance rule met its 20% failure target in every held-out group, and about a third of accepted displacement estimates failed when the wrist moved at least 50 mm. Changing the definition of the wrist changed which estimates failed. In this data, an accuracy figure meant little until it named the movement and the target it applied to.
+On held-out data, a second calibrated camera reduced median wrist position error from 324–388 mm, for fixed-depth single-camera controls, to 73.2 mm. Median error in wrist displacement over 25–50 ms hardly changed, at 29.0–33.5 mm. That number turned out to be harder to read than it looked. The median true displacement was 13.9 mm, so a rule that always reported no movement would have scored better than any camera. Split by how far the wrist actually moved, the result becomes clearer. Below 10 mm the cameras reported 15–20 mm of movement that did not happen. At 50 mm and above, two views cut median error from about 71 mm to 52.5 mm. Detector confidence and the gap between camera rays ranked errors usefully, yet no fixed acceptance rule met its 20% failure target in every held-out group, and about a third of accepted displacement estimates failed when the wrist moved at least 50 mm. Changing the definition of the wrist changed which estimates failed. In this data, an accuracy figure meant little until it named the movement and the target it applied to.
 
 ![The measurement chain from pixels to outcome, with bars marking the part each experiment examined.](../figures/few-camera-wrist/measurement-chain.svg)
 
@@ -20,49 +20,39 @@ Two papers gave me a way in. Uchida and Seth [[1]](https://doi.org/10.3389/fbioe
 
 The geometry says yes before any data arrive. Take a root 3 m from the camera, a 0.5 m segment and a distal point on the ray (0.1*z*, 0, *z*). Two depths satisfy the length exactly, 2.571 m and 3.369 m, and both project to the same pixel (Figure 2a). A constraint removes possibilities. It does not say which of the remaining ones is true.
 
-Then I measured it [[3]](https://ajishpradeep.com/blog/a-valid-reconstruction-can-still-be-the-wrong-one/). On 1,536 synthetic two-link chains with matched geometry, fixed-length refinement reduced mean wrist error from 101.5 to 43.5 mm, so the method did its job when its model was right. On 5,414 recorded upper-limb observations from three held-out participants, the same refinement brought image residual down from 17.91 to 1.36 pixels while mean wrist error against a fitted skeleton went from 78.3 to 80.3 mm. The average concealed a spread: one participant improved by 6.6 mm and another worsened by 14.7 mm. Doubling the optimisation budget changed participant-level error by less than 0.5 mm, which made an unconverged solver an unlikely explanation.
+Then I measured it [[3]](https://ajishpradeep.com/blog/a-valid-reconstruction-can-still-be-the-wrong-one/). On 1,536 synthetic two-link chains with matched geometry, fixed-length refinement reduced mean wrist error from 101.5 to 43.5 mm, so the method did its job when its model was right. On 5,414 real upper-limb observations from held-out people, the same refinement brought image residual down from 17.91 to 1.36 pixels while mean wrist error against a fitted body model went from 78.3 to 80.3 mm. The average concealed a spread: one person improved by 6.6 mm and another worsened by 14.7 mm. Doubling the optimisation budget changed person-level error by less than 0.5 mm, which made an unconverged solver an unlikely explanation.
 
 ![Three panels: two depth solutions on one camera ray, image residual falling after refinement, and wrist error not falling.](../figures/few-camera-wrist/two-link.svg)
 
-*Figure 2. The two-link study. (a) Two solutions with the same pixel and the same segment length, drawn to scale. (b, c) On recorded data, refinement improved the fit without improving the wrist. Grey lines are individual held-out participants.*
+*Figure 2. The two-link study. (a) Two solutions with the same pixel and the same segment length, drawn to scale. (b, c) On real data, refinement improved the fit without improving the wrist. Grey lines are individual held-out people.*
 
 The informative control came last. When I replaced detected keypoints with projections of the reference skeleton, wrist error fell from 80.4 to 39.3 mm. That moved my attention from the constraint to the observation, but it could not say why. The substitution changed where the pixel was and what the pixel meant at the same time. Separating detector error from landmark definition became the open problem, and it raised a more basic one. "Wrist error" assumes we agree on what the wrist is.
 
 ## 2. Deciding what to measure
 
-There were several reasonable ways to continue: which body proportions images can actually identify, how little calibration a single camera can get away with, whether multi-view evidence can tell a single view when to abstain, whether a prior preserves unusual but valid movement, how much change survives setup drift between visits, whether force data can reject a wrong solution. Choosing among these from the literature alone would have meant choosing the most attractive idea. I ran a pilot instead, on recordings kept out of the later study, with thresholds fixed before its confirmation sample, and asked which questions the data could carry.
+There were several reasonable ways to continue: which body proportions images can actually identify, how little calibration a single camera can get away with, whether multi-view evidence can tell a single view when to abstain, whether a prior preserves unusual but valid movement, how much change survives setup drift between visits, whether force data can reject a wrong solution. Choosing among these from the literature alone would have meant choosing the most attractive idea. I ran a pilot instead, on data kept out of the later study, with thresholds fixed before its confirmation sample, and asked which questions the data could carry.
 
-**The references decided the endpoint.** Table 1 comes from an audit of all 349 recordings. Elbow markers existed in most recordings but were present in only 6–10% of frames at the median. Median ankle coverage was zero. Shoulder markers were complete, yet sat 83–100 mm from the fitted shoulder origin, so they describe the skin above the joint. Only the paired radial and ulnar styloid markers were both widely available and continuously visible. The wrist became the endpoint because it was the one joint where I could construct a direct reference without filling gaps.
-
-*Table 1. Reference availability across 349 recordings. Values are left / right.*
-
-| Landmark | Recordings with the markers | Median frame coverage | Median distance to fitted origin |
-|:---|---:|---:|---:|
-| Wrist, styloid midpoint | 100% / 99.7% | 99.9% / 99.6% | 22.8 / 24.8 mm |
-| Elbow, epicondyle midpoint | 86.0% / 69.3% | 5.6% / 10.0% | 14.1 / 22.3 mm |
-| Knee, epicondyle midpoint | 52.1% / 66.5% | 100% / 100% | 83.0 / 72.6 mm |
-| Ankle, malleolus midpoint | 40.1% / 27.2% | 0% / 0% | 23.9 / 8.9 mm |
-| Shoulder, surface marker | 100% / 100% | 100% / 100% | 100.1 / 83.2 mm |
+**The references decided the endpoint.** The pilot audited which joints had a direct reference, how often it was available, and how far it sat from the fitted joint origin. Elbow and ankle references were missing for most of the time at the median. Shoulder references were complete, yet sat 83–100 mm from the fitted shoulder origin, so they describe the skin above the joint. Only the wrist had a direct reference that was both widely and continuously available, so it became the endpoint: I could use it without filling gaps.
 
 **The pilot changed the wording of the question.** My working title at that stage was "when plausibility erases signal", which assumes attenuation before measuring it. Across two non-overlapping samples, the slope of estimated on true displacement magnitude was 0.60 and then 1.09. Direction was imperfect in both, with median cosines of 0.83 and 0.77, but no consistent shrinkage appeared. I dropped the word. The study below asks how displacement transfers and allows the answer to be unremarkable.
 
-**Two appealing branches closed.** The recordings include dual force-plate channels, and clocks agreed for all 330 recordings that had force data. I still could not establish body mass, the transform from plates to the capture frame or contact assignment, so kinetics stayed out of the study. Matching clocks do not amount to inverse dynamics. Image-derived personalisation looked promising in an audit of 120,000 SAM 3D Body pseudo-labelled rows, where limb-proportion reliability was 0.89–0.99. Those repeats come from a single generating model, so their agreement says nothing about anatomy. The same audit found 38.5 mm between that model's internal shoulder and its acromion, another reminder that landmark sets encode different targets.
+**Two appealing branches closed.** I could not establish what inverse dynamics needs, such as body mass and contact assignment, so kinetics stayed out of the study. Image-derived personalisation looked promising in an audit of pseudo-labels from an image-based body model, where limb-proportion reliability was 0.89–0.99. Those repeats come from a single generating model, so their agreement says nothing about anatomy. The same audit found 38.5 mm between that model's internal shoulder and its acromion, another reminder that landmark sets encode different targets.
 
 **Neighbouring work set the boundary of what could be claimed.** Uncertainty and risk–coverage analysis already exist for anatomical landmark mapping [[4]](https://doi.org/10.48550/arXiv.2603.26844). Calibrated multiview uncertainty has been shown in clinical gait [[5]](https://doi.org/10.1109/TBME.2026.3691128). Detectors trained on anatomical markers exist [[6]](https://doi.org/10.1109/JBHI.2024.3424869), as do studies of camera-pair geometry [[7]](https://doi.org/10.3389/fspor.2026.1850018) and of repeatability and minimal detectable change [[8]](https://doi.org/10.1016/j.jbiomech.2024.112281). I treat confidence and ray separation here as simple baselines. What remained open for me was a narrower combination: whether a limited-camera system transfers real movement, and whether a decision to trust it survives a change in the definition of the target.
 
 ## 3. Methods
 
-**Setup.** The reference came from tracked anatomical markers and an articulated skeleton fitted to them. The estimates came from two calibrated RGB cameras with widely separated views. Capture was at 120 Hz, except for one group at 240 Hz.
+**Setup.** The estimates came from two calibrated views with wide separation. The reference came from an independent 3D measurement and a body model fitted to it. Details of the data, including its source, how it was captured and who took part, are left out of these reports on purpose.
 
-**Sample.** Of 349 recordings, five lacked direct frame pairing and 14 had been used in the pilot. The remaining 330 were scheduled before any outcome was scored: three capture groups for development (149 recordings) and four for confirmation (181). Capture-group membership does not establish how many independent people were recorded, so I report group-level description and no population intervals. Each recording gave three windows at 20%, 50% and 80% of its duration, sampled without regard to motion. Each window gave two six-frame displacements per wrist, covering 50 ms at 120 Hz and 25 ms at 240 Hz.
+**Sample.** Data without direct frame pairing and everything used in the pilot were excluded. The rest was scheduled before any outcome was scored: three groups for development and four for confirmation. Group membership does not establish how many independent people took part, so I report group-level description and no population intervals. Windows were placed at fixed fractions of each recording, without regard to motion. Each window gave two short displacements per wrist, covering 25–50 ms.
 
-![Left: schematic of two RGB cameras and marker-tracking cameras around a capture volume. Right: concentric rings showing median distances between wrist definitions.](../figures/few-camera-wrist/setup-and-targets.svg)
+![Concentric rings showing median distances between wrist definitions.](../figures/few-camera-wrist/setup-and-targets.svg)
 
-*Figure 3. (a) Capture layout, not to scale. (b) Candidate wrist targets, as median distances from the marker midpoint in the held-out groups. Rings are to scale; directions are illustrative.*
+*Figure 3. Candidate wrist targets, as median distances from the wrist midpoint in the held-out groups. Rings are to scale; directions are illustrative.*
 
-**Conditions.** Every condition used the same stock YOLO26n-pose COCO17 wrist detections, taking the largest person box. Each one-view control intersected the wrist ray with a fixed-depth plane through a point 1 m above the capture origin. These are controls for geometry and say nothing about how a trained monocular estimator would perform. The two-view estimate was the midpoint of the closest points on the two rays. All paths used the calibrated camera model with lens distortion.
+**Conditions.** Every condition used the same stock YOLO26n-pose COCO17 wrist detections, taking the largest person box. Each one-view control intersected the wrist ray with a fixed-depth plane through a point 1 m above the origin. These are controls for geometry and say nothing about how a trained monocular estimator would perform. The two-view estimate was the midpoint of the closest points on the two rays. All paths used the calibrated camera model with lens distortion.
 
-**Targets.** The primary reference was the midpoint of the paired styloid markers, used only where both were present. The fitted hand origin and each single styloid marker were kept as separate targets, without pooling or fallback. The midpoint inherits marker placement and skin motion. The fitted origin inherits registration, scaling and model fit. Neither is bone.
+**Targets.** The primary reference was the midpoint of two reference points, one on the radial and one on the ulnar side of the wrist, used only where both were present. The fitted hand origin and each single point were kept as separate targets, without pooling or fallback. The midpoint inherits errors of placement and skin motion. The fitted origin inherits registration, scaling and model fit. Neither is bone.
 
 **Outcomes.** Position loss is the distance between estimate and reference. Displacement loss is the length of the difference between estimated and reference displacement vectors. For reference displacements of at least 10 mm I also computed directional cosine and signed vector gain.
 
@@ -70,14 +60,11 @@ There were several reasonable ways to continue: which body proportions images ca
 
 **Added after the planned analysis.** Sections 4.2 and 4.4, and the breakdown by movement in Section 4.5 and Figure 7b, come from analyses I ran after the planned results were complete. They use the same frozen rows and introduce no new score or cutoff, and they should be read as descriptive.
 
-*Table 2. Denominators. Missing marker references remain in the scheduled counts.*
+*Table 1. Denominators. Missing references remain in the scheduled counts.*
 
 | Unit | Development | Confirmation |
 |:---|---:|---:|
-| Capture groups | 3 | 4 |
-| Recordings | 149 | 181 |
-| RGB images decoded / scheduled | 2,682 / 2,682 | 3,258 / 3,258 |
-| Images with more than one person box | 1,078 | 1,479 |
+| Groups | 3 | 4 |
 | Positions scored / scheduled | 2,488 / 2,682 | 3,062 / 3,258 |
 | Displacements scored / scheduled | 1,645 / 1,788 | 2,016 / 2,172 |
 
@@ -85,13 +72,13 @@ There were several reasonable ways to continue: which body proportions images ca
 
 ### 4.1 Position improved, and the displacement median did not
 
-That two cameras improve 3D position is familiar, and the fixed-depth control makes the result unsurprising. Position error fell in all seven capture groups. The more interesting finding was how little that improvement told me about displacement. In confirmation, median displacement error was 29.0 and 33.5 mm for the two single views and 29.6 mm for two views (Figure 4, Table 3).
+That two cameras improve 3D position is familiar, and the fixed-depth control makes the result unsurprising. Position error fell in all seven groups. The more interesting finding was how little that improvement told me about displacement. In confirmation, median displacement error was 29.0 and 33.5 mm for the two single views and 29.6 mm for two views (Figure 4, Table 2).
 
-![Dot plots of median position and displacement error by condition and capture group.](../figures/few-camera-wrist/position-and-displacement.svg)
+![Dot plots of median position and displacement error by condition and group.](../figures/few-camera-wrist/position-and-displacement.svg)
 
-*Figure 4. Median errors against the marker midpoint on shared observations. Each dot is a capture group. The panels use different scales.*
+*Figure 4. Median errors against the wrist midpoint on shared observations. Each dot is a group. The panels use different scales.*
 
-*Table 3. Results against the marker midpoint on matched observations. Direction and gain use displacements of at least 10 mm.*
+*Table 2. Results against the wrist midpoint on matched observations. Direction and gain use displacements of at least 10 mm.*
 
 | Split and condition | Position median (p90), mm | Displacement median (p90), mm | Median cosine | Vector gain |
 |:---|---:|---:|---:|---:|
@@ -116,13 +103,13 @@ Stratifying by true displacement gives a more useful account (Figure 5). When th
 
 *Figure 5. Median displacement error by true displacement, on a logarithmic axis. The zero-movement line is the error of reporting no movement at all.*
 
-So the second camera did preserve movement, once there was movement to preserve. Its benefit was far smaller than its benefit for position, and it was invisible in the pooled median. Differences between capture groups were partly the same effect. Median true displacement ranged from 2.3 to 37.3 mm across the held-out groups, so their displacement errors reflect what each group was doing as well as how well it was measured.
+So the second camera did preserve movement, once there was movement to preserve. Its benefit was far smaller than its benefit for position, and it was invisible in the pooled median. Differences between groups were partly the same effect. Median true displacement ranged from 2.3 to 37.3 mm across the held-out groups, so their displacement errors reflect what each group was doing as well as how well it was measured.
 
 ### 4.3 Why a position error can cancel
 
-Write the position error at endpoint *i* as **e**<sub>*i*</sub>. Displacement error is then **e**<sub>2</sub> − **e**<sub>1</sub>, so any offset shared by both endpoints cancels exactly. I tested how much of the fixed-depth error behaves this way by supplying pixels projected from the marker midpoint in place of detector pixels (Table 4). Position stayed wrong by about 300 mm, because the depth assumption was still wrong, while displacement error fell to about 6 mm. Real detections brought it back to about 30 mm. The two-view projection round trip agreed to within 0.000002 mm, which rules out the implementation as the source of error at this scale.
+Write the position error at endpoint *i* as **e**<sub>*i*</sub>. Displacement error is then **e**<sub>2</sub> − **e**<sub>1</sub>, so any offset shared by both endpoints cancels exactly. I tested how much of the fixed-depth error behaves this way by supplying pixels projected from the wrist midpoint in place of detector pixels (Table 3). Position stayed wrong by about 300 mm, because the depth assumption was still wrong, while displacement error fell to about 6 mm. Real detections brought it back to about 30 mm. The two-view projection round trip agreed to within 0.000002 mm, which rules out the implementation as the source of error at this scale.
 
-*Table 4. Geometry control, confirmation medians on matched observations (3,053 positions, 2,010 displacements).*
+*Table 3. Geometry control, confirmation medians on matched observations (3,053 positions, 2,010 displacements).*
 
 | Condition | Position, projected pixels | Displacement, projected pixels | Displacement, detector pixels |
 |:---|---:|---:|---:|
@@ -131,7 +118,7 @@ Write the position error at endpoint *i* as **e**<sub>*i*</sub>. Displacement er
 
 ### 4.4 What the remaining error looks like
 
-Most of the position error did cancel. With two views, 92.7% of squared position error was common to both endpoints of a pair, and the median shared offset was 72.2 mm. The part that did not cancel is the displacement error. In the images, the detected wrist sat a median of 21.2 pixels from the projected marker midpoint, and its frame-to-frame motion differed from the reference by 8.6 pixels, against a median true motion of only 3.8 pixels. The detector's frame-to-frame error is larger than the typical real motion in the image. A second camera triangulates that noise without removing it.
+Most of the position error did cancel. With two views, 92.7% of squared position error was common to both endpoints of a pair, and the median shared offset was 72.2 mm. The part that did not cancel is the displacement error. In the images, the detected wrist sat a median of 21.2 pixels from the projected wrist midpoint, and its frame-to-frame motion differed from the reference by 8.6 pixels, against a median true motion of only 3.8 pixels. The detector's frame-to-frame error is larger than the typical real motion in the image. A second camera triangulates that noise without removing it.
 
 I checked whether gross failures explained the tail. Among observations where the wrists were at least 60 pixels apart, 11.0% of detections fell nearer the opposite wrist, and 2.7% of all detections were more than 150 pixels from both. Displacement pairs touched by either failure had a median error of 111.3 mm, against 26.8 mm for the rest, but they accounted for only 21% of errors above 50 mm. Most large displacement errors carried neither signature. Images with more than one person box showed no penalty in this crude comparison (28.2 mm, against 33.8 mm with one box), although group composition confounds it. These labels depend on the reference, so they describe the failures and could not be applied at run time.
 
@@ -141,23 +128,23 @@ Both scores ranked errors in held-out groups (Figure 6). Ray-gap areas under the
 
 ![Risk-coverage curves for ray gap and detector confidence for position and displacement.](../figures/few-camera-wrist/risk-coverage.svg)
 
-*Figure 6. Mean error among retained two-view estimates in held-out groups, against the marker midpoint.*
+*Figure 6. Mean error among retained two-view estimates in held-out groups, against the wrist midpoint.*
 
 Ranking did not become a dependable decision. For the ray-gap position rule, the pooled failure rate was 19.8%, inside the target, while the worst held-out group reached 28.5%. Every two-view rule exceeded 20% in at least one group (Figure 7a). Under tighter tolerances of 50 and 25 mm, the ray-gap rule found no feasible cutoff at all.
 
 ![Accepted failure rates by held-out group for four rules, and by true displacement for two displacement rules.](../figures/few-camera-wrist/acceptance-failures.svg)
 
-*Figure 7. Failure among accepted two-view estimates. (a) By held-out group, against the marker midpoint. (b) Displacement rules by true movement.*
+*Figure 7. Failure among accepted two-view estimates. (a) By held-out group, against the wrist midpoint. (b) Displacement rules by true movement.*
 
-Figure 7b shows why the pooled displacement rates looked acceptable. A 50 mm tolerance is larger than the true movement in two thirds of pairs, so still wrists pass easily. The ray-gap rule failed on 4.3% of accepted estimates below 10 mm, and on 33.5% at 50 mm and above. Confidence failed on 9.0% and 32.7%. The group that failed worst was also the group that moved most: its accepted wrists had a median true displacement of 49 mm and 25.6% failed, while a group with a median of 4.7 mm had 4.9%. A rule can meet its target largely because of what the participants happened to be doing.
+Figure 7b shows why the pooled displacement rates looked acceptable. A 50 mm tolerance is larger than the true movement in two thirds of pairs, so still wrists pass easily. The ray-gap rule failed on 4.3% of accepted estimates below 10 mm, and on 33.5% at 50 mm and above. Confidence failed on 9.0% and 32.7%. The group that failed worst was also the group that moved most: its accepted wrists had a median true displacement of 49 mm and 25.6% failed, while a group with a median of 4.7 mm had 4.9%. A rule can meet its target largely because of what people happened to be doing.
 
 I also tried using two-view disagreement during development to set a one-view confidence rule, which is the arrangement a single-camera deployment would want. Three of four fits found no feasible cutoff. The fourth accepted 880 verified displacements in confirmation, and 194 of them (22.0%) exceeded tolerance, with 42.9% in the worst group.
 
 ### 4.6 The same estimates against a different wrist
 
-I then held the estimates and decisions fixed and changed only the target. Moving from the marker midpoint to the fitted hand origin changed 203 of 3,062 position pass/fail labels and 37 of 2,016 displacement labels. The two targets were 23.6 mm apart at the median, while their displacement vectors differed by only 1.39 mm. Over short intervals, the choice of reference is mostly a position problem.
+I then held the estimates and decisions fixed and changed only the target. Moving from the wrist midpoint to the fitted hand origin changed 203 of 3,062 position pass/fail labels and 37 of 2,016 displacement labels. The two targets were 23.6 mm apart at the median, while their displacement vectors differed by only 1.39 mm. Over short intervals, the choice of reference is mostly a position problem.
 
-For the ray-gap position rule, the same 1,900 accepted estimates went from 19.8% failure against the midpoint to 21.1% against the fitted origin and 27.5% against the ulnar marker (Figure 8). The ulnar marker is a deliberate stress test, since it moves the target to one side of the wrist. The shift to the fitted origin is modest, and that rule had already failed within groups. A definition of the wrist that looks like a detail still moves a rule across its own threshold.
+For the ray-gap position rule, the same 1,900 accepted estimates went from 19.8% failure against the midpoint to 21.1% against the fitted origin and 27.5% against the ulnar point (Figure 8). The ulnar point is a deliberate stress test, since it moves the target to one side of the wrist. The shift to the fitted origin is modest, and that rule had already failed within groups. A definition of the wrist that looks like a detail still moves a rule across its own threshold.
 
 ![Failure rates of the same accepted estimates against four wrist definitions.](../figures/few-camera-wrist/reference-failures.svg)
 
@@ -169,7 +156,7 @@ Shifting the reference by one frame in either direction left the confirmation tw
 
 ## 5. What this does and does not show
 
-*Table 5. Claims and their status.*
+*Table 4. Claims and their status.*
 
 | Claim | Status |
 |:---|:---|
@@ -181,7 +168,7 @@ Shifting the reference by one frame in either direction left the confirmation tw
 | Two-view disagreement can set a validated one-view rule | Not supported under these criteria |
 | These results describe bone motion, patients, homes or populations | Outside the evidence |
 
-The one-view conditions are geometric controls, so the study says nothing about how a trained monocular estimator would perform. The cameras are one fixed pair in one setting. Seven capture groups are not seven verified people, and repeated observations within a person would need an analysis of the kind described by Bland and Altman [[9]](https://doi.org/10.1080/10543400701329422). The midpoint, the single markers and the fitted origin all come from the same capture, so changing among them measures sensitivity to definition, with no independent truth at the end of it. The movement analysis was not planned in advance. Timing was checked by nominal frame pairing and a one-frame shift, and hardware synchronisation was not available. These recordings say nothing direct about stroke or Parkinson's disease.
+The one-view conditions are geometric controls, so the study says nothing about how a trained monocular estimator would perform. The cameras are one fixed pair in one setting. Seven groups are not seven verified people, and repeated observations within a person would need an analysis of the kind described by Bland and Altman [[9]](https://doi.org/10.1080/10543400701329422). The midpoint, the single points and the fitted origin all come from the same measurement, so changing among them measures sensitivity to definition, with no independent truth at the end of it. The movement analysis was not planned in advance. Timing was checked by nominal frame pairing and a one-frame shift, and hardware synchronisation was not available. These data say nothing direct about stroke or Parkinson's disease.
 
 What I take from it is a change in the order of work. I began by asking how accurate an estimate was. I would now start by naming the displacement or joint coordinate that matters, the size of change that would alter its interpretation, and the target it is defined against. Then I would include the estimator that does nothing. This is close to the intended-use framing of Hicks et al. [[10]](https://doi.org/10.1115/1.4029304) and to van der Kruk and Reijne's [[11]](https://doi.org/10.1080/17461391.2018.1463397) point that capture accuracy belongs to a setting and a movement. Having now run the experiment, I understand those arguments differently than when I first read them.
 
@@ -201,9 +188,9 @@ Clinical populations, home settings and change across repeated visits raise ques
 
 ## Data and reproducibility
 
-Only aggregate results are released. The recordings are not, and their source is not described here. Capture groups are labelled generically, and the aggregate tables behind every figure are in the [tables](tables/) folder, described in its [table catalog](tables/README.md). The figures are listed in the [figure catalog](../figures/README.md). Detections used the stock YOLO26n-pose checkpoint at [revision 070ac3c](https://huggingface.co/Ultralytics/YOLO26/tree/070ac3c51435984d992ba92eb3f234daf4e4500d), with Ultralytics 8.4.208, PyTorch 2.4.1 and OpenCV 4.12.0. The two-link study, with code and tables, is in the [two-link report](../README.md) and the note [A valid reconstruction can still be the wrong one](https://ajishpradeep.com/blog/a-valid-reconstruction-can-still-be-the-wrong-one/). The note [From position error to motion error](https://ajishpradeep.com/blog/from-position-error-to-motion-error/) [[20]](https://ajishpradeep.com/blog/from-position-error-to-motion-error/) presents the same study with interactive figures.
+Only aggregate results are released. Details of the data, including its source, how it was captured and who took part, are left out of these reports on purpose. Groups are labelled generically, and the aggregate tables behind every figure are in the [tables](tables/) folder, described in its [table catalog](tables/README.md). The figures are listed in the [figure catalog](../figures/README.md). Detections used the stock YOLO26n-pose checkpoint at [revision 070ac3c](https://huggingface.co/Ultralytics/YOLO26/tree/070ac3c51435984d992ba92eb3f234daf4e4500d), with Ultralytics 8.4.208, PyTorch 2.4.1 and OpenCV 4.12.0. The two-link study, with code and tables, is in the [two-link report](../README.md) and the note [A valid reconstruction can still be the wrong one](https://ajishpradeep.com/blog/a-valid-reconstruction-can-still-be-the-wrong-one/). The note [From position error to motion error](https://ajishpradeep.com/blog/from-position-error-to-motion-error/) [[20]](https://ajishpradeep.com/blog/from-position-error-to-motion-error/) presents the same study with interactive figures.
 
-The code that produced every number is in the repository, from the recording inventory to these figures, with the order of stages, their inputs and outputs, and the commands in the [pilot guide](../../src/observability/pilot/README.md) and the [study guide](../../src/observability/study/README.md). With comparable recordings it can be rerun end to end. Automated tests check the projection, triangulation, window and metric definitions on synthetic data, including the identity behind Section 4.4. A second run of the analysis reproduced the fitted policy and both split summaries byte for byte, and regenerating the figures and supplementary tables from the stored outputs reproduces the published files.
+The code that produced every number is in the repository, from the input inventory to these figures, with the order of stages, their inputs and outputs, and the commands in the [pilot guide](../../src/observability/pilot/README.md) and the [study guide](../../src/observability/study/README.md). With comparable inputs it can be rerun end to end. Automated tests check the projection, triangulation, window and metric definitions on synthetic data, including the identity behind Section 4.4. A second run of the analysis reproduced the fitted policy and both split summaries byte for byte, and regenerating the figures and supplementary tables from the stored outputs reproduced the published files. Data descriptions were later removed from the text, tables and figure labels; no measurement changed.
 
 ## References
 
